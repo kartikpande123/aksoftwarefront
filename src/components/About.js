@@ -416,6 +416,12 @@ const team = [
     description:
       "Leads project strategy, client relations, and delivery excellence.",
   },
+  {
+    name: "Akbar Nadaf",
+    role: "Marketing Manager",
+    description:
+      "Drives brand strategy, digital marketing campaigns, and market growth initiatives.",
+  },
 ];
 
 export default function About() {
