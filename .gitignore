@@ -21,3 +21,7 @@
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
+
+# APK files (do not commit — host separately)
+*.apk
+/public/app-release.apk

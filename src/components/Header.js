@@ -1,4 +1,4 @@
-import React, { useEffect, useRef } from 'react'
+import React, { useEffect, useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import {
   Globe,
@@ -49,6 +49,7 @@ const headerStyles = `
     --ak-card-bg: rgba(15, 15, 20, 0.7);
     --ak-glow: 0 0 30px rgba(59, 130, 246, 0.15);
     --ak-whatsapp: #25d366;
+    --ak-android: #3ddc84;
   }
 
   .hdr * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -764,8 +765,95 @@ const headerStyles = `
   }
   .hdr-wa-btn::after { animation-delay: 0.7s; }
 
+  /* ── Android App Floating Button (above WhatsApp) ── */
+  @keyframes androidSlideIn {
+    from { opacity: 0; transform: translateX(20px); }
+    to   { opacity: 1; transform: translateX(0); }
+  }
+  @keyframes androidBounce {
+    0%, 100% { transform: translateY(0); }
+    30%       { transform: translateY(-6px); }
+    60%       { transform: translateY(-2px); }
+  }
+  @keyframes androidPulseRing {
+    0%   { transform: scale(1); opacity: 0.7; }
+    70%  { transform: scale(1.55); opacity: 0; }
+    100% { transform: scale(1.55); opacity: 0; }
+  }
+
+  .hdr-android-fab {
+    position: fixed;
+    bottom: 96px;
+    right: 28px;
+    z-index: 9998;
+    animation: androidSlideIn 0.5s 0.8s cubic-bezier(0.22,1,0.36,1) both;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-direction: row-reverse;
+  }
+
+  .hdr-android-btn {
+    position: relative;
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: var(--ak-android);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    text-decoration: none;
+    animation: androidBounce 3s 1.4s ease-in-out infinite;
+    box-shadow: 0 4px 20px rgba(61, 220, 132, 0.45);
+    transition: background 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+    flex-shrink: 0;
+  }
+
+  .hdr-android-btn:hover {
+    background: #34c977;
+    box-shadow: 0 6px 28px rgba(61, 220, 132, 0.6);
+    transform: scale(1.08);
+    animation-play-state: paused;
+  }
+
+  .hdr-android-btn::before,
+  .hdr-android-btn::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: var(--ak-android);
+    animation: androidPulseRing 2.2s ease-out infinite;
+  }
+  .hdr-android-btn::after { animation-delay: 0.7s; }
+
+  .hdr-android-label {
+    background: rgba(15, 15, 20, 0.95);
+    color: #ffffff;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    padding: 8px 14px;
+    border-radius: 8px;
+    white-space: nowrap;
+    border: 1px solid rgba(61, 220, 132, 0.3);
+    box-shadow: 0 4px 16px rgba(0,0,0,0.4);
+    opacity: 0;
+    transform: translateX(8px);
+    pointer-events: none;
+    transition: opacity 0.25s ease, transform 0.25s ease;
+  }
+
+  .hdr-android-fab:hover .hdr-android-label,
+  .hdr-android-label.force-show {
+    opacity: 1;
+    transform: translateX(0);
+  }
+
   @media (max-width: 640px) {
     .hdr-wa-fab { bottom: 20px; right: 16px; }
+    .hdr-android-fab { bottom: 84px; right: 16px; }
   }
 `
 
@@ -804,11 +892,20 @@ const dots = Array.from({ length: 20 }, () => ({
 
 const WA_NUMBER = '917022852377'
 const WA_LINK = `https://wa.me/${WA_NUMBER}`
+const ANDROID_APP_LINK = '/app-release.apk' // APK served from public/ folder
 
 function WhatsAppIcon() {
   return (
     <svg width="26" height="26" viewBox="0 0 24 24" fill="white" xmlns="http://www.w3.org/2000/svg">
       <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+    </svg>
+  )
+}
+
+function AndroidIcon() {
+  return (
+    <svg width="28" height="28" viewBox="0 0 24 24" fill="white" xmlns="http://www.w3.org/2000/svg">
+      <path d="M17.523 15.3414c-.5511 0-.9993-.4486-.9993-.9997s.4482-.9993.9993-.9993c.5511 0 .9993.4482.9993.9993.0004.5511-.4482.9997-.9993.9997m-11.046 0c-.5511 0-.9993-.4486-.9993-.9997s.4482-.9993.9993-.9993c.5511 0 .9993.4482.9993.9993 0 .5511-.4482.9997-.9993.9997m11.4045-6.02l1.9973-3.4592a.416.416 0 00-.1521-.5676.416.416 0 00-.5676.1521l-2.0223 3.503C15.5902 8.2439 13.8533 7.8508 12 7.8508s-3.5902.3931-5.1367 1.0989L4.841 5.4467a.4161.4161 0 00-.5677-.1521.4157.4157 0 00-.1521.5676l1.9973 3.4592C2.6889 11.1867.3432 14.6589 0 18.761h24c-.3435-4.1021-2.6892-7.5743-6.1185-9.4396"/>
     </svg>
   )
 }
@@ -1039,9 +1136,15 @@ function PriceCard({ plan, onClick }) {
 
 export default function Header() {
   const navigate = useNavigate()
+  const [showAndroidLabel, setShowAndroidLabel] = useState(false)
 
   useEffect(() => {
     window.scrollTo({ top: 0, left: 0, behavior: 'instant' })
+
+    // Show "Download App" label on first load for 5 seconds
+    setShowAndroidLabel(true)
+    const timer = setTimeout(() => setShowAndroidLabel(false), 5000)
+    return () => clearTimeout(timer)
   }, [])
 
   const handlePriceCardClick = (plan) => {
@@ -1182,6 +1285,21 @@ export default function Header() {
           ))}
         </div>
       </section>
+
+      {/* Android App Floating Button — above WhatsApp */}
+      <div className="hdr-android-fab">
+        <a
+          href={ANDROID_APP_LINK}
+          download="AK-Software-Developers.apk"
+          className="hdr-android-btn"
+          aria-label="Download Android App"
+        >
+          <AndroidIcon />
+        </a>
+        <span className={`hdr-android-label${showAndroidLabel ? ' force-show' : ''}`}>
+          Download App
+        </span>
+      </div>
 
       {/* WhatsApp Floating Button — icon only */}
       <div className="hdr-wa-fab">
