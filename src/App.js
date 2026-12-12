@@ -23,6 +23,9 @@ import Price from "./components/Price";
 import WhyChoose from "./components/WhyChoose";
 import PriceForm from "./components/PriceForm";
 import AdminWebOrder from "./components/AdminWebOrder";
+import SatyaSaiReg from "./components/SatyaSaiReg";
+import AdminSssStudentView from "./components/AdminSssStudentView";
+import SsChangeStream from "./components/SsChangeStream";
 
 function App() {
   return (
@@ -45,6 +48,9 @@ function App() {
           <Route path="/whychooseus" element={<WhyChoose/>} />
           <Route path="/priceform" element={<PriceForm/>} />
           <Route path="/adminweborder" element={<AdminWebOrder/>} />
+          <Route path="/SssiowiStudentRegistrationForm" element={<SatyaSaiReg/>} />
+          <Route path="/AdminSssStudentView" element={<AdminSssStudentView/>} />
+          <Route path="/SsChangeStream" element={<SsChangeStream/>} />
         </Routes>
       </div>
     </Router>

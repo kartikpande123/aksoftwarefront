@@ -13,6 +13,7 @@ import {
   LucideListOrdered,
   HomeIcon,
   Moon,
+  Form,
 } from "lucide-react";
 import logo from "../images/logo.jpg";
 import { useNavigate } from "react-router-dom";
@@ -134,6 +135,9 @@ function AdminDashboard() {
   function goWebOrder() {
     navigate("/adminweborder");
   }
+  function goSSSRegView() {
+    navigate("/AdminSssStudentView");
+  }
 
   const menuItems = [
     {
@@ -153,6 +157,12 @@ function AdminDashboard() {
       icon: GiWebSpit,
       onClick: goWebOrder,
       description: "Handle Web Orders",
+    },
+    {
+      title: "Admin SssStudent Registration",
+      icon: Form,
+      onClick: goSSSRegView,
+      description: "Handle Reg fees of SSS Students",
     },
   ];
 

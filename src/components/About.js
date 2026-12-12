@@ -1,4 +1,5 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useRef } from "react";
+import { useNavigate } from "react-router-dom"; // Added for navigation
 import AppNavbar from "./Navbar";
 import Footer from "./Footer";
 
@@ -88,11 +89,14 @@ const aboutStyles = `
     color: var(--ak-text);
     margin-bottom: 1.2rem;
   }
+  /* Added cursor pointer to show it's interactive */
   .ab-hero-title span {
     background: linear-gradient(90deg, var(--ak-accent), #60a5fa);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
+    cursor: pointer;
+    user-select: none;
   }
   .ab-hero-sub {
     color: var(--ak-muted);
@@ -425,6 +429,10 @@ const team = [
 ];
 
 export default function About() {
+  const navigate = useNavigate();
+  const clickCount = useRef(0);
+  const clickTimer = useRef(null);
+
   // FIX: Scroll to top when component mounts
   useEffect(() => {
     window.scrollTo({
@@ -435,6 +443,26 @@ export default function About() {
   }, []);
 
   useReveal();
+
+  // Secret Admin Navigation Logic
+  const handleTitleClick = () => {
+    clickCount.current += 1;
+
+    // Clear existing timer
+    if (clickTimer.current) clearTimeout(clickTimer.current);
+
+    // If they reach 5 clicks, navigate
+    if (clickCount.current >= 5) {
+      navigate("/adminlogin");
+      clickCount.current = 0; // reset
+      return;
+    }
+
+    // Reset count after 2 seconds of no clicks
+    clickTimer.current = setTimeout(() => {
+      clickCount.current = 0;
+    }, 2000);
+  };
 
   return (
     <>
@@ -449,7 +477,7 @@ export default function About() {
               <div className="ab-badge-dot" />
               Who We Are
             </div>
-            <h1 className="ab-hero-title">
+            <h1 className="ab-hero-title" onClick={handleTitleClick}>
               About <span>AK Software</span>
             </h1>
             <p className="ab-hero-sub">

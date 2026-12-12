@@ -19,7 +19,9 @@ import {
   ShoppingCart,
   Lock,
   Users,
+  GraduationCap,
 } from 'lucide-react'
+import satyasailogo from "../images/satyasai.jpg";
 
 // Import local images for Website plans
 import web1 from "../images/web1.jpg"
@@ -50,6 +52,7 @@ const headerStyles = `
     --ak-glow: 0 0 30px rgba(59, 130, 246, 0.15);
     --ak-whatsapp: #25d366;
     --ak-android: #3ddc84;
+    --ak-reg: #f59e0b;
   }
 
   .hdr * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -175,6 +178,286 @@ const headerStyles = `
     animation: fadeSlideUp 0.8s 0.85s ease forwards;
     position: relative;
     z-index: 2;
+  }
+
+  /* ── SSSIFW Registration Highlight Button ── */
+  .hdr-reg-wrap {
+    position: relative;
+    z-index: 2;
+    margin-top: 2.2rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    justify-content: center;
+    opacity: 0;
+    animation: fadeSlideUp 0.8s 1s ease forwards;
+  }
+
+  .hdr-reg-btn {
+    position: relative;
+    display: inline-flex;
+    padding: 2px;
+    border: none;
+    border-radius: 16px;
+    background: transparent;
+    cursor: pointer;
+    overflow: hidden;
+    font-family: inherit;
+    animation: regGlow 2.4s ease-in-out infinite;
+    transition: transform 0.2s ease;
+  }
+
+  /* rotating light running around the border */
+  .hdr-reg-btn::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 520px;
+    height: 520px;
+    margin: -260px 0 0 -260px;
+    background: conic-gradient(
+      from 0deg,
+      transparent 0%,
+      transparent 55%,
+      #f59e0b 72%,
+      #fde68a 80%,
+      #f59e0b 88%,
+      transparent 100%
+    );
+    animation: regSpin 3s linear infinite;
+  }
+
+  .hdr-reg-inner {
+    position: relative;
+    z-index: 1;
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    padding: 15px 30px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #1b1305 0%, #0f0b04 100%);
+    color: #ffffff;
+    font-size: 0.95rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    overflow: hidden;
+  }
+
+  /* shimmer sweep */
+  .hdr-reg-inner::after {
+    content: '';
+    position: absolute;
+    top: 0; left: -80%;
+    width: 50%; height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(253,230,138,0.28), transparent);
+    transform: skewX(-20deg);
+    animation: regShimmer 3.2s ease-in-out infinite;
+  }
+
+  .hdr-reg-icon {
+    color: var(--ak-reg);
+    animation: regIconBob 2s ease-in-out infinite;
+    flex-shrink: 0;
+  }
+
+  .hdr-reg-logo {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    object-fit: cover;
+    flex-shrink: 0;
+    border: 2px solid var(--ak-reg);
+    background: #ffffff;
+    box-shadow: 0 0 10px rgba(245, 158, 11, 0.5);
+    animation: regLogoPulse 2s ease-in-out infinite;
+  }
+
+  @keyframes regLogoPulse {
+    0%, 100% { transform: scale(1); box-shadow: 0 0 8px rgba(245,158,11,0.4); }
+    50%      { transform: scale(1.1); box-shadow: 0 0 18px rgba(245,158,11,0.8); }
+  }
+
+  .hdr-reg-text {
+    background: linear-gradient(90deg, #ffffff 0%, #fde68a 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .hdr-reg-arrow {
+    display: inline-block;
+    color: var(--ak-reg);
+    font-style: normal;
+    transition: transform 0.2s ease;
+  }
+
+  .hdr-reg-btn:hover { transform: translateY(-3px) scale(1.03); }
+  .hdr-reg-btn:hover .hdr-reg-arrow { transform: translate(3px, -2px); }
+  .hdr-reg-btn:active { transform: translateY(0) scale(0.99); }
+  .hdr-reg-btn:focus-visible { outline: 2px solid #fde68a; outline-offset: 3px; }
+
+  .hdr-reg-badge {
+    position: absolute;
+    top: -9px;
+    right: 14px;
+    z-index: 3;
+    font-size: 0.55rem;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #1b1305;
+    background: linear-gradient(90deg, #fbbf24, #f59e0b);
+    border-radius: 20px;
+    padding: 3px 9px;
+    box-shadow: 0 2px 10px rgba(245,158,11,0.5);
+    animation: regBadgePop 1.6s ease-in-out infinite;
+    pointer-events: none;
+  }
+
+  .hdr-reg-box {
+    position: relative;
+    display: inline-flex;
+  }
+
+  /* ── SSSIFW Stream Change Button (blue themed) ── */
+  .hdr-stream-btn {
+    position: relative;
+    display: inline-flex;
+    padding: 2px;
+    border: none;
+    border-radius: 16px;
+    background: transparent;
+    cursor: pointer;
+    overflow: hidden;
+    font-family: inherit;
+    animation: streamGlow 2.4s ease-in-out infinite;
+    transition: transform 0.2s ease;
+  }
+
+  .hdr-stream-btn::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 520px;
+    height: 520px;
+    margin: -260px 0 0 -260px;
+    background: conic-gradient(
+      from 0deg,
+      transparent 0%,
+      transparent 55%,
+      #3b82f6 72%,
+      #bfdbfe 80%,
+      #3b82f6 88%,
+      transparent 100%
+    );
+    animation: regSpin 3s linear infinite;
+  }
+
+  .hdr-stream-inner {
+    position: relative;
+    z-index: 1;
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    padding: 15px 30px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #051224 0%, #040b14 100%);
+    color: #ffffff;
+    font-size: 0.95rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    overflow: hidden;
+  }
+
+  .hdr-stream-inner::after {
+    content: '';
+    position: absolute;
+    top: 0; left: -80%;
+    width: 50%; height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(191,219,254,0.28), transparent);
+    transform: skewX(-20deg);
+    animation: regShimmer 3.2s ease-in-out infinite;
+  }
+
+  .hdr-stream-text {
+    background: linear-gradient(90deg, #ffffff 0%, #bfdbfe 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .hdr-stream-arrow {
+    display: inline-block;
+    color: var(--ak-accent);
+    font-style: normal;
+    transition: transform 0.2s ease;
+  }
+
+  .hdr-stream-icon {
+    color: var(--ak-accent);
+    flex-shrink: 0;
+    animation: streamIconBob 2s ease-in-out infinite;
+  }
+
+  .hdr-stream-btn:hover { transform: translateY(-3px) scale(1.03); }
+  .hdr-stream-btn:hover .hdr-stream-arrow { transform: translate(3px, -2px); }
+  .hdr-stream-btn:active { transform: translateY(0) scale(0.99); }
+  .hdr-stream-btn:focus-visible { outline: 2px solid #bfdbfe; outline-offset: 3px; }
+
+  @keyframes streamGlow {
+    0%, 100% { box-shadow: 0 0 14px rgba(59,130,246,0.25), 0 0 0 0 rgba(59,130,246,0.35); }
+    50%      { box-shadow: 0 0 34px rgba(59,130,246,0.55), 0 0 0 10px rgba(59,130,246,0); }
+  }
+
+  @keyframes streamIconBob {
+    0%, 100% { transform: rotate(0deg); }
+    50%      { transform: rotate(180deg); }
+  }
+
+  @keyframes regSpin {
+    to { transform: rotate(360deg); }
+  }
+
+  @keyframes regGlow {
+    0%, 100% { box-shadow: 0 0 14px rgba(245,158,11,0.25), 0 0 0 0 rgba(245,158,11,0.35); }
+    50%      { box-shadow: 0 0 34px rgba(245,158,11,0.55), 0 0 0 10px rgba(245,158,11,0); }
+  }
+
+  @keyframes regShimmer {
+    0%, 55% { left: -80%; }
+    100%    { left: 140%; }
+  }
+
+  @keyframes regIconBob {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50%      { transform: translateY(-3px) rotate(-8deg); }
+  }
+
+  @keyframes regBadgePop {
+    0%, 100% { transform: scale(1); }
+    50%      { transform: scale(1.12); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hdr-reg-btn,
+    .hdr-reg-btn::before,
+    .hdr-reg-inner::after,
+    .hdr-reg-icon,
+    .hdr-reg-logo,
+    .hdr-reg-badge,
+    .hdr-reg-note-dot,
+    .hdr-stream-btn,
+    .hdr-stream-btn::before,
+    .hdr-stream-inner::after,
+    .hdr-stream-icon { animation: none; }
+  }
+
+  @media (max-width: 480px) {
+    .hdr-reg-inner { padding: 13px 22px; font-size: 0.85rem; }
+    .hdr-stream-inner { padding: 13px 22px; font-size: 0.85rem; }
   }
 
   .hdr-cta-row {
@@ -1195,6 +1478,56 @@ export default function Header() {
           <p className="hdr-sub">
             From sleek mobile apps to robust cloud infrastructure — AK Software Developers delivers full-spectrum IT solutions that transform your vision into high-performance digital products.
           </p>
+        </div>
+
+        {/* SSSIFW Registration + Stream Change Buttons */}
+        <div className="hdr-reg-wrap">
+          {/* Registration Button */}
+          <div className="hdr-reg-box">
+            <span className="hdr-reg-badge">Register</span>
+            <button
+              type="button"
+              className="hdr-reg-btn"
+              onClick={() => navigate('/SssiowiStudentRegistrationForm')}
+              aria-label="SSSIFW Registration"
+            >
+              <span className="hdr-reg-inner">
+                <img src={satyasailogo} alt="Sri Sathya Sai logo" className="hdr-reg-logo" />
+                <span className="hdr-reg-text">SSSIFW Registration</span>
+                <i className="hdr-reg-arrow">↗</i>
+              </span>
+            </button>
+          </div>
+
+          {/* Stream Change Button — directly below reg button */}
+          <div className="hdr-reg-box">
+            <button
+              type="button"
+              className="hdr-stream-btn"
+              onClick={() => navigate('/SsChangeStream')}
+              aria-label="SSSIFW Stream Change"
+            >
+              <span className="hdr-stream-inner">
+                <svg
+                  className="hdr-stream-icon"
+                  width="26"
+                  height="26"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2.2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M3 7h13l-3-3" />
+                  <path d="M21 17H8l3 3" />
+                </svg>
+                <span className="hdr-stream-text">SSSIFW Stream Change</span>
+                <i className="hdr-stream-arrow">↗</i>
+              </span>
+            </button>
+          </div>
         </div>
 
         {/* Pricing Section */}
